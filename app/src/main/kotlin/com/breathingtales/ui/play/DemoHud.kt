@@ -72,11 +72,11 @@ fun BoxScope.DemoHud(monitor: SafetyMonitor, vehicle: VehicleState, avd: AvdStat
         HudRow("열선", monitor.seatHeat?.let { "${it.requestedLevel}단 → ${it.level?.let { l -> "${l}단" } ?: "지원 안 함"}" })
         monitor.ambient?.let { a ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Label("조명")
+                Label("무드등")
                 Box(Modifier.size(22.dp).clip(RoundedCornerShape(4.dp)).background(Color(0xFF000000 or a.colorRgb.toLong())))
                 Value("  #%06X · %d%% → 밝기 %s".format(a.colorRgb, (a.requestedBrightness * 100).toInt(), a.brightness ?: "-"))
             }
-        } ?: HudRow("조명", null)
+        } ?: HudRow("무드등", null)
         monitor.seatLift?.let { SeatLiftRows(it) } ?: HudRow("시트", null)
         HudRow("실내등", monitor.cabinLight?.let(::lampText))
         HudRow("독서등", monitor.readingLight?.let(::lampText))

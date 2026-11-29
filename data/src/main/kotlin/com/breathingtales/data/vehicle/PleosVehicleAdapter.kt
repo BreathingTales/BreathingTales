@@ -95,19 +95,19 @@ class PleosVehicleAdapter @Inject constructor(
             }?.toAirflow(),
             temperaturesC = if (powerOn == true) readTemperatures() else emptyMap(),
             ambientMode = a.ambient?.let { area ->
-                orNull("조명 스위치 읽기") {
-                    pleosCall<LightSwitch?>("조명 스위치 읽기") { ok, ng -> light.getAmbientLightSwitch(area, ok, ng) }
+                orNull("무드등 스위치 읽기") {
+                    pleosCall<LightSwitch?>("무드등 스위치 읽기") { ok, ng -> light.getAmbientLightSwitch(area, ok, ng) }
                 }
             }?.toAmbientMode(),
             // 읽으면 알파 없이 RGB만 온다
             ambientColorRgb = a.ambient?.let { area ->
-                orNull("조명 색 읽기") {
-                    pleosCall<Int?>("조명 색 읽기") { ok, ng -> light.getAmbientLightBrightnessColor(area, ok, ng) }
+                orNull("무드등 색 읽기") {
+                    pleosCall<Int?>("무드등 색 읽기") { ok, ng -> light.getAmbientLightBrightnessColor(area, ok, ng) }
                 }
             }?.and(0xFFFFFF),
             ambientBrightness = a.ambient?.let { area ->
-                orNull("조명 밝기 읽기") {
-                    pleosCall<Int?>("조명 밝기 읽기") { ok, ng -> light.getAmbientLightBrightness(area, ok, ng) }
+                orNull("무드등 밝기 읽기") {
+                    pleosCall<Int?>("무드등 밝기 읽기") { ok, ng -> light.getAmbientLightBrightness(area, ok, ng) }
                 }
             },
             ambientAutoByDriveMode = a.ambient?.takeIf { autoColorSupported }?.let {
@@ -185,24 +185,24 @@ class PleosVehicleAdapter @Inject constructor(
     }
 
     override suspend fun setAmbientMode(mode: AmbientMode) {
-        val area = areas().ambient ?: return skip("조명 스위치")
+        val area = areas().ambient ?: return skip("무드등 스위치")
         val value = when (mode) {
             AmbientMode.OFF -> LightSwitch.OFF
             AmbientMode.ON -> LightSwitch.ON
             AmbientMode.AUTO -> LightSwitch.AUTOMATIC
         }
-        pleosSet("조명 스위치 $mode") { ok, ng -> light.setAmbientLightSwitch(area, value, ok, ng) }
+        pleosSet("무드등 스위치 $mode") { ok, ng -> light.setAmbientLightSwitch(area, value, ok, ng) }
     }
 
     override suspend fun setAmbientColor(rgb: Int) {
-        val area = areas().ambient ?: return skip("조명 색")
+        val area = areas().ambient ?: return skip("무드등 색")
         val argb = OPAQUE or (rgb and 0xFFFFFF)
-        pleosSet("조명 색") { ok, ng -> light.setAmbientLightBrightnessColor(area, argb, ok, ng) }
+        pleosSet("무드등 색") { ok, ng -> light.setAmbientLightBrightnessColor(area, argb, ok, ng) }
     }
 
     override suspend fun setAmbientBrightness(brightness: Int) {
-        val area = areas().ambient ?: return skip("조명 밝기")
-        pleosSet("조명 밝기 $brightness") { ok, ng -> light.setAmbientLightBrightness(area, brightness, ok, ng) }
+        val area = areas().ambient ?: return skip("무드등 밝기")
+        pleosSet("무드등 밝기 $brightness") { ok, ng -> light.setAmbientLightBrightness(area, brightness, ok, ng) }
     }
 
     override suspend fun setAmbientAutoByDriveMode(enabled: Boolean) {
@@ -322,8 +322,8 @@ class PleosVehicleAdapter @Inject constructor(
         val temperatureAreas = temperature?.first.orEmpty()
         val temperatureConfig = temperature?.second
 
-        val ambient = orNull("조명 밝기 범위") {
-            pleosCall<Map<SeatArea, AreaBounds<Int>>>("조명 밝기 범위") { ok, ng ->
+        val ambient = orNull("무드등 밝기 범위") {
+            pleosCall<Map<SeatArea, AreaBounds<Int>>>("무드등 밝기 범위") { ok, ng ->
                 light.checkAmbientLightBrightnessCapabilities({ _, map -> ok(map) }, ng)
             }
         }?.entries?.firstOrNull()

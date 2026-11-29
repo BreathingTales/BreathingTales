@@ -211,7 +211,7 @@ private fun SceneProgress(current: Int, total: Int) {
     }
 }
 
-/** 장면 그림. 일러스트가 없으면 그 장면의 앰비언트 색으로 칠한다 (실내 조명과 같은 색) */
+/** 장면 그림. 일러스트가 없으면 그 장면의 앰비언트 색으로 칠한다 (무드등과 같은 색) */
 @Composable
 private fun SceneStage(
     story: Story,

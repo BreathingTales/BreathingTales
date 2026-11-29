@@ -146,7 +146,7 @@ class PlayStoryUseCase(
         private var fanLevel = 0
         private var ambient: Effect.Ambient? = null
 
-        /** 무드등 전환(`fadeSec`)을 돌리는 범위와 지금 돌고 있는 전환. 새 조명 효과가 오면 이전 전환을 끊는다 */
+        /** 무드등 전환(`fadeSec`)을 돌리는 범위와 지금 돌고 있는 전환. 새 무드등 효과가 오면 이전 전환을 끊는다 */
         private var fadeScope: CoroutineScope? = null
         private var fadeJob: Job? = null
 
@@ -250,7 +250,7 @@ class PlayStoryUseCase(
                 // 건너뛴 장면의 효과음은 끊고, 남은 차량 효과는 바로 적용해 장면 끝의 실내로 맞춘다.
                 // 시트 들썩임은 그 순간의 연출이라 효과음처럼 버린다
                 attempt { audio.stopSounds() }
-                // 조명은 서서히 바꾸지 않고 바로 장면 끝 색으로 맞춘다
+                // 무드등은 서서히 바꾸지 않고 바로 장면 끝 색으로 맞춘다
                 rest.map { it.effect }.filterNot { it is Effect.Sound || it is Effect.SeatLift }
                     .map {
                         when (it) {
@@ -390,7 +390,7 @@ class PlayStoryUseCase(
 
         /**
          * 무드등을 [effect]로 바꾼다. `fadeSec`가 있으면 효과 시계에 맞춰 [FADE_FRAME]마다 중간값을 보내며 서서히 바꾼다.
-         * 전환은 따로 돌아 같은 시각의 다른 효과를 막지 않고, 멈춘 동안은 멈추며, 다음 조명 효과가 오면 그 자리에서 이어받는다.
+         * 전환은 따로 돌아 같은 시각의 다른 효과를 막지 않고, 멈춘 동안은 멈추며, 다음 무드등 효과가 오면 그 자리에서 이어받는다.
          */
         private suspend fun startAmbient(effect: Effect.Ambient) {
             fadeJob?.cancelAndJoin()
@@ -404,7 +404,7 @@ class PlayStoryUseCase(
             fadeJob = scope.launch { runFade(fade, effect.fadeSec) }
         }
 
-        /** 동화의 `restore`. `fadeSec`가 있으면 무드등을 시작 전 조명으로 서서히 돌린 뒤 되돌린다 */
+        /** 동화의 `restore`. `fadeSec`가 있으면 무드등을 시작 전 색·밝기로 서서히 돌린 뒤 되돌린다 */
         private suspend fun restoreCabin(effect: Effect.Restore) {
             fadeJob?.cancelAndJoin()
             fadeJob = null

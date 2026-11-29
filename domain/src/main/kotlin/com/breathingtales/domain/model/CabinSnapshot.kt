@@ -21,7 +21,7 @@ data class CabinSnapshot(
     val readingLights: Map<ZoneId, LampSwitch> = emptyMap(),
 )
 
-/** 앰비언트 조명 스위치. [AUTO]는 차량이 알아서 켜고 끄는 상태 */
+/** 무드등(앰비언트 라이트) 스위치. [AUTO]는 차량이 알아서 켜고 끄는 상태 */
 enum class AmbientMode { OFF, ON, AUTO }
 
 /** 실내등·독서등 스위치. [AUTO]는 문 열림 등에 따라 차량이 알아서 켜고 끄는 상태 */

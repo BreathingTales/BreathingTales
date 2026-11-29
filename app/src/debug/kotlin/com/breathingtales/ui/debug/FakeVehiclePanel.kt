@@ -119,6 +119,6 @@ private fun VehicleState.describe() =
 private fun CabinSnapshot.describe() = buildString {
     append("공조 ${if (hvacPowerOn == true) "켜짐" else "꺼짐"} · 풍량 $fanSpeed · 풍향 $airflow\n")
     append("온도 ${temperaturesC.values.joinToString { "%.1f℃".format(it) }}\n")
-    append("조명 $ambientMode · #%06X · 밝기 $ambientBrightness\n".format(ambientColorRgb ?: 0))
+    append("무드등 $ambientMode · #%06X · 밝기 $ambientBrightness\n".format(ambientColorRgb ?: 0))
     append("시트 열선 ${seatHeatLevels.values.joinToString()}")
 }

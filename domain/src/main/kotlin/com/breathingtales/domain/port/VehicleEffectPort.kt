@@ -77,7 +77,7 @@ data class CabinCapabilities(
     /** null이면 차량 범위를 모르므로 SafetyLimits만 적용 */
     val temperatureRangeC: ClosedFloatingPointRange<Float>?,
     val temperatureStepC: Float,
-    /** null이면 앰비언트 조명 없음 */
+    /** null이면 무드등 없음 */
     val ambientBrightnessRange: IntRange?,
     /** 연출에 쓰는 열선 영역 (앞뒤 모든 좌석). 비어 있으면 열선 없음 */
     val seatHeatZones: List<ZoneId>,

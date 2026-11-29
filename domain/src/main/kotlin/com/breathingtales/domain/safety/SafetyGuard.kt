@@ -245,7 +245,7 @@ class SafetyGuard(
     /**
      * 지금 무드등에서 [target]으로 서서히 바뀌는 전환의 시작·끝 값 (`fadeSec`).
      * SDK에 전환 기능이 없어 엔진이 [applyAmbientFade]로 중간값을 나눠 보낸다.
-     * 시작 값은 연출이 마지막으로 보낸 값, 없으면 시작 전 조명(켜져 있었을 때만), 그것도 없으면 가장 어두운 밝기다.
+     * 시작 값은 연출이 마지막으로 보낸 값, 없으면 시작 전 무드등(켜져 있었을 때만), 그것도 없으면 가장 어두운 밝기다.
      * 연출 중이 아니거나 밝기를 지원하지 않으면 null.
      */
     suspend fun ambientFade(target: Effect.Ambient): AmbientFade? = mutex.withLock {
@@ -258,7 +258,7 @@ class SafetyGuard(
 
     /**
      * 시작 전 무드등으로 서서히 돌아가는 전환 (`restore`의 `fadeSec`). 시작 전에 꺼져 있었으면 가장 어둡게 낮춘다.
-     * 실제 복원(스위치·자동색 포함)은 전환 뒤 [restore]가 한다. 연출이 조명을 바꾼 적이 없으면 null.
+     * 실제 복원(스위치·자동색 포함)은 전환 뒤 [restore]가 한다. 연출이 무드등을 바꾼 적이 없으면 null.
      */
     suspend fun ambientRestoreFade(): AmbientFade? = mutex.withLock {
         val session = session ?: return null
@@ -290,7 +290,7 @@ class SafetyGuard(
 
     private suspend fun sendAmbient(session: Session, value: AmbientValue, force: Boolean) {
         if (!session.ambientReady) {
-            // 주행 모드 자동색이 연출 색을 덮어쓰지 않게 끄고, 조명을 켠다
+            // 주행 모드 자동색이 연출 색을 덮어쓰지 않게 끄고, 무드등을 켠다
             port.setAmbientAutoByDriveMode(false)
             port.setAmbientMode(AmbientMode.ON)
             session.ambientReady = true
@@ -302,7 +302,7 @@ class SafetyGuard(
         session.ambientShown = value
     }
 
-    /** 지금 차에 보이는 무드등 값. 연출이 보낸 값, 없으면 켜져 있던 시작 전 조명 */
+    /** 지금 차에 보이는 무드등 값. 연출이 보낸 값, 없으면 켜져 있던 시작 전 무드등 값 */
     private fun Session.ambientNow(range: IntRange): AmbientValue? = ambientShown ?: snapshot
         .takeIf { it.ambientMode == AmbientMode.ON }
         ?.let { s ->

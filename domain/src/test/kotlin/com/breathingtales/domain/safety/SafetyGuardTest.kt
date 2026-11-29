@@ -69,7 +69,7 @@ class SafetyGuardTest {
     }
 
     @Test
-    fun `조명은 처음 한 번 자동색을 끄고 켠다`() = runTest {
+    fun `무드등은 처음 한 번 자동색을 끄고 켠다`() = runTest {
         guard.begin(Intensity.HIGH)
         guard.apply(Effect.Ambient(0x4A90E2, 0.6f))
         guard.apply(Effect.Ambient(0xFFD54F, 0.8f))
@@ -339,7 +339,7 @@ class SafetyGuardTest {
     }
 
     @Test
-    fun `복원 전환은 시작 전에 꺼져 있던 무드등이면 가장 어둡게 낮추고, 조명을 바꾼 적이 없으면 없다`() = runTest {
+    fun `복원 전환은 시작 전에 꺼져 있던 무드등이면 가장 어둡게 낮추고, 무드등을 바꾼 적이 없으면 없다`() = runTest {
         guard.begin(Intensity.HIGH)
         assertEquals(null, guard.ambientRestoreFade())
         guard.apply(Effect.Ambient(0x0000FF, 0.8f))

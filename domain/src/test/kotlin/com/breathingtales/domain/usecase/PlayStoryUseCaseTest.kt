@@ -40,7 +40,7 @@ import org.junit.Test
  * 가상 시계로 엔진을 확인한다. 대사 음원은 [FakeAudio] 기본 길이, TTS는 문장마다 1초.
  *
  * 시간표 (강도 HIGH, 에뮬레이터 풍량 1~8):
- * - 0s    sky 시작: 대사 sky_01(2초), 효과 at 0 하늘색 조명 + 새소리, at 2.5 바람 1단(풍량 2), at 10 바람 5단(장면이 먼저 끝나 버림)
+ * - 0s    sky 시작: 대사 sky_01(2초), 효과 at 0 하늘색 무드등 + 새소리, at 2.5 바람 1단(풍량 2), at 10 바람 5단(장면이 먼저 끝나 버림)
  * - 2s    TTS "하늘아, 하늘을 봐" (1초)
  * - 3s    wind 시작: 대사 wind_01(1초), at 0 얼굴 방향
  * - 4s    참여 대기 (외치기·불기 2번, 성공마다 바람 +1, 최대 3단, 10초)
@@ -199,7 +199,7 @@ class PlayStoryUseCaseTest {
     }
 
     @Test
-    fun `열선이 없는 차에서는 열선만 건너뛰고 같은 성공의 조명·효과음과 복원은 그대로 한다`() = runTest {
+    fun `열선이 없는 차에서는 열선만 건너뛰고 같은 성공의 무드등·효과음과 복원은 그대로 한다`() = runTest {
         // 「해님과 바람」 sun-turn과 같은 순서: 밝기 → 열선 → 효과음
         val sun = Story(
             id = "sun-and-wind", title = "해님", ageRange = "4-7", durationSec = 30,
@@ -542,7 +542,7 @@ class PlayStoryUseCaseTest {
     private fun Rig.ambientCalls() = port.calls.filter { it.startsWith("ambientColor") || it.startsWith("ambientBrightness") }
 
     @Test
-    fun `fadeSec 동안 지금 조명에서 목표 색과 밝기로 서서히 바꾸고, 같은 시각의 다른 효과를 막지 않는다`() = runTest {
+    fun `fadeSec 동안 지금 무드등에서 목표 색과 밝기로 서서히 바꾸고, 같은 시각의 다른 효과를 막지 않는다`() = runTest {
         val rig = fadeRig()
         val story = fadeStory(
             TimedEffect(0.0, Effect.Ambient(0x0000FF, 0.8f, fadeSec = 2f)),
@@ -551,7 +551,7 @@ class PlayStoryUseCaseTest {
         val play = async { rig.engine.play(story, settings) }
 
         runCurrent()
-        // 시작 전 조명(빨강·40)에서 출발. 효과음은 전환을 기다리지 않는다
+        // 시작 전 무드등(빨강·40)에서 출발. 효과음은 전환을 기다리지 않는다
         assertEquals(listOf("ambientAuto=false", "ambientMode=ON", "ambientColor=FF0000", "ambientBrightness=40"), rig.port.calls)
         assertEquals(listOf("0 sound dusk_wind.mp3 loop=false"), rig.events("sound"))
 
@@ -588,7 +588,7 @@ class PlayStoryUseCaseTest {
     }
 
     @Test
-    fun `전환 중에 다음 조명 효과가 오면 이전 전환을 끊고 새 효과를 따른다`() = runTest {
+    fun `전환 중에 다음 무드등 효과가 오면 이전 전환을 끊고 새 효과를 따른다`() = runTest {
         val rig = fadeRig()
         val story = fadeStory(
             TimedEffect(0.0, Effect.Ambient(0x0000FF, 0.8f, fadeSec = 2f)),
@@ -622,7 +622,7 @@ class PlayStoryUseCaseTest {
     }
 
     @Test
-    fun `장면을 건너뛰면 남은 조명 효과는 서서히 바꾸지 않고 바로 적용한다`() = runTest {
+    fun `장면을 건너뛰면 남은 무드등 효과는 서서히 바꾸지 않고 바로 적용한다`() = runTest {
         val rig = fadeRig()
         val story = fadeStory(TimedEffect(3.0, Effect.Ambient(0x0000FF, 0.8f, fadeSec = 2f)))
         val play = async { rig.engine.play(story, settings) }
@@ -636,7 +636,7 @@ class PlayStoryUseCaseTest {
     }
 
     @Test
-    fun `restore의 fadeSec 동안 시작 전 조명으로 서서히 돌린 뒤 되돌린다`() = runTest {
+    fun `restore의 fadeSec 동안 시작 전 무드등으로 서서히 돌린 뒤 되돌린다`() = runTest {
         val rig = fadeRig()
         val story = fadeStory(
             TimedEffect(0.0, Effect.Ambient(0x0000FF, 0.8f)),

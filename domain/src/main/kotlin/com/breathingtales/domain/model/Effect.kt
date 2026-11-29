@@ -6,14 +6,14 @@ package com.breathingtales.domain.model
  */
 sealed interface Effect {
 
-    /** 앰비언트 조명. [colorRgb]는 0xRRGGBB, [brightness]는 0.0~1.0 */
+    /** 무드등(앰비언트 라이트). [colorRgb]는 0xRRGGBB, [brightness]는 0.0~1.0 */
     data class Ambient(
         val colorRgb: Int,
         val brightness: Float,
         val fadeSec: Float = 0f,
     ) : Effect
 
-    /** 앰비언트 밝기를 [delta]만큼 올리거나 내린다. 결과는 [max]를 넘지 않고, [fadeSec] 동안 서서히 바뀐다 */
+    /** 무드등 밝기를 [delta]만큼 올리거나 내린다. 결과는 [max]를 넘지 않고, [fadeSec] 동안 서서히 바뀐다 */
     data class AmbientBrightnessStep(
         val delta: Float,
         val max: Float = 1f,

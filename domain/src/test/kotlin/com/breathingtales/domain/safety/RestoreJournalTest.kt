@@ -42,7 +42,7 @@ class RestoreJournalTest {
     /** 같은 차·같은 기록으로 앱을 다시 켠다 */
     private fun relaunch() = SafetyGuard(port, states, journal = journal)
 
-    /** 바람·온도·조명·실내등을 바꾼 연출 중에 앱이 죽는다 */
+    /** 바람·온도·무드등·실내등을 바꾼 연출 중에 앱이 죽는다 */
     private suspend fun dieMidStory() {
         guard.begin(Intensity.HIGH)
         guard.apply(Effect.FanLevel(5))
@@ -130,7 +130,7 @@ class RestoreJournalTest {
         port.failing.clear()
         port.calls.clear()
         next.restore()
-        // 지금 읽은 연출 값(풍량 3이 아닌 값, 파란 조명, 실내등 꺼짐)이 아니라 처음 시작 상태로
+        // 지금 읽은 연출 값(풍량 3이 아닌 값, 파란 무드등, 실내등 꺼짐)이 아니라 처음 시작 상태로
         assertTrue(port.calls.containsAll(listOf("fanSpeed=3", "ambientColor=FFFFFF", "cabinLight=ON", "hvacPower=false")))
         assertNull(journal.record)
     }
