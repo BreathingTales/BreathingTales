@@ -51,8 +51,8 @@ MVP는 Pleos SDK 세 개와 AAOS 표준 API만 씁니다.
 3. **전원이 꺼져 있으면 설정 온도를 읽을 수 없습니다.** 전원을 켠 직후, 아무것도 바꾸기 전에 읽어 복원 기준값으로 씁니다. Pleos 에뮬레이터에서는 전원이 켜져 있어도 설정 온도가 `PropertyNotAvailableException`으로 계속 읽히지 않는 경우가 있었습니다 (2026-11-13, 전원을 켜고 8초 뒤에도 실패, Virtual Console에서 온도를 한 번 쓰면 풀림). 기준 온도가 없으면 온도 효과를 통째로 건너뛰므로, 에뮬레이터에서만 이때 Virtual Console(`hvac.driver.temp_c`·`hvac.passenger.temp_c`)에서 대신 읽습니다 (`EmulatorVehicleState`).
 4. **모든 호출은 비동기 콜백입니다.** 어댑터에서 `suspendCancellableCoroutine`과 `callbackFlow`로 감쌉니다(`PleosCalls.kt`).
 5. **SDK 예외는 타입으로 잡을 수 없습니다.** 배포 AAR에서 `VehicleException`이 난독화되어 있어 `Exception.message`로 구분합니다. 실패한 호출은 로그로 남깁니다.
-6. 조명 색은 ARGB로 보내고, 읽으면 알파 없이 RGB만 옵니다. 비교할 때는 `and 0xFFFFFF`를 씁니다.
-7. **조명 SDK에는 전환 시간을 받는 API가 없습니다.** `fadeSec`는 앱이 0.1초 간격으로 중간값을 보내서 구현합니다. 에뮬레이터에서 조명 호출 한 번은 평균 5~8ms, 최대 33ms 걸렸습니다.
+6. 무드등 색은 ARGB로 보내고, 읽으면 알파 없이 RGB만 옵니다. 비교할 때는 `and 0xFFFFFF`를 씁니다.
+7. **조명 SDK에는 전환 시간을 받는 API가 없습니다.** `fadeSec`는 앱이 0.1초 간격으로 중간값을 보내서 구현합니다. 에뮬레이터에서 무드등 호출 한 번은 평균 5~8ms, 최대 33ms 걸렸습니다.
 
 ## 4. TTS·STT
 

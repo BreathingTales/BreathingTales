@@ -71,7 +71,7 @@ adb shell am start --user 10 -n com.breathingtales/.MainActivity
 ./gradlew installDebug -PfakeVehicle=true
 ```
 
-- 조작 패널에서 정차(P)·주행(D), 문 열기·닫기, 주차 브레이크를 바꿔 정차 조건이 깨졌을 때의 동작을 확인할 수 있습니다. 패널은 현재 실내 상태(공조, 온도, 조명, 열선)와 앱이 보낸 제어 명령 기록도 보여 줍니다.
+- 조작 패널에서 정차(P)·주행(D), 문 열기·닫기, 주차 브레이크를 바꿔 정차 조건이 깨졌을 때의 동작을 확인할 수 있습니다. 패널은 현재 실내 상태(공조, 온도, 무드등, 열선)와 앱이 보낸 제어 명령 기록도 보여 줍니다.
 - 바꾸는 지점은 `app/src/debug/.../di/VehicleBindingModule.kt` 한 곳입니다. release 빌드(`src/release`)는 항상 실제 Pleos 어댑터를 쓰고, Fake 코드는 release APK에 들어가지 않습니다.
 
 ## 6. 확인용 화면 (probe)

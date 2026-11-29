@@ -41,7 +41,7 @@ assertEquals("fanSpeed=2", rig.port.calls.last())
 
 | 테스트 | 확인하는 것 |
 |---|---|
-| `PleosVehicleAdapterTest` | 지원 범위, 공조·조명·열선 바꾸고 복원, 실내등·독서등, 정차 상태 읽기, 무드등 전환 호출 시간 |
+| `PleosVehicleAdapterTest` | 지원 범위, 공조·무드등·열선 바꾸고 복원, 실내등·독서등, 정차 상태 읽기, 무드등 전환 호출 시간 |
 | `Media3AudioPlayerTest` | 대사 재생, 오디오 포커스 손실 시 일시정지 |
 | `PleosTtsSpeechTest` | TTS가 끝까지 말하고 반환, 앱 포커스를 가져가지 않음, 취소 |
 | `MicVoiceInputTest` | 녹음 파일로 외치기·숨 불기 판정 (`androidTest/assets/stories/voice-test/`) |
